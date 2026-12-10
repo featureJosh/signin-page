@@ -1,0 +1,9 @@
+<!doctype html>
+<meta charset="utf-8"><title>Qroject</title>
+<p>Returning to Qroject…</p>
+<script>
+  var q = new URLSearchParams(location.search);
+  var m = /^(\d{2,5})\./.exec(q.get("state") || "");
+  if (m) location.replace("http://127.0.0.1:" + m[1] + "/slack" + location.search);
+  else document.body.textContent = "This link is not from Qroject.";
+</script>
